@@ -1,70 +1,74 @@
-# Getting Started with Create React App
+# Samskrita Bharati Language Academy
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern rebuild of the original **SB1.5** beginner language quiz. The academy still teaches Sanskrit, Spanish, and French in the Samskrita Bharati spirit, now as a routed, persistent, Duolingo-style course platform.
 
-## Available Scripts
+![Home page of Samskrita Bharati Language Academy](docs/screenshots/home.png)
 
-In the project directory, you can run:
+## Features
 
-### `npm start`
+- Course catalog for **Sanskrit**, **Spanish**, and **French**, with progress rings and a winding lesson path
+- Lesson player with hearts, a progress bar, instant feedback, explanations, and a completion summary
+- Exercise types: multiple choice, word-bank translation, match pairs, listen-and-choose, listen-and-type, type-the-answer, fill-in-the-blank, and optional speech
+- Original Sanskrit introduction clips plus Web Speech pronunciation (`sa-IN` falling back to `hi-IN`, `es-ES`, `fr-FR`) with slow replay
+- SM-2 spaced repetition Review, daily XP goal, streak calendar, streak freeze, achievements, and a local leaderboard
+- Light/dark themes, sound toggle, keyboard-friendly controls, and an installable PWA shell
+- Progress saved in versioned `localStorage`
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Screenshots
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+| Courses                                         | Lesson                                        | Team                                    |
+| ----------------------------------------------- | --------------------------------------------- | --------------------------------------- |
+| ![Course catalog](docs/screenshots/courses.png) | ![Lesson player](docs/screenshots/lesson.png) | ![Team page](docs/screenshots/team.png) |
 
-### `npm test`
+## Tech stack
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- Vite, React 18, TypeScript
+- React Router
+- Zustand with persistence
+- Vitest and React Testing Library
+- ESLint, Prettier, GitHub Actions
 
-### `npm run build`
+## Architecture
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```
+src/
+  content/          Typed course data (units → lessons → exercises)
+  store/            XP, hearts, streak, SRS, settings
+  lib/              SM-2, answer checking, speech, sound
+  components/       Layout, lesson player, mascot
+  pages/            Home, courses, lesson, review, profile, team
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Routes: `/`, `/courses`, `/courses/:courseId`, `/courses/:courseId/lesson/:lessonId`, `/review`, `/profile`, `/team`.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Setup
 
-### `npm run eject`
+```bash
+npm install
+npm run dev
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Quality checks:
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Authoring content
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Add a lesson in `src/content/sa.ts`, `es.ts`, or `fr.ts` with the helpers in `src/content/helpers.ts`. Each exercise needs an `id`, `itemIds` for spaced repetition, and an `explanation`. Keep at least four exercise types in every course.
 
-## Learn More
+## Team
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- Alen Aiju George
+- Sukhmanpreet Singh Aulakh
+- Neil Patrick Saldanha
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+© 2024 Samskrita Bharati
 
-### Code Splitting
+## License
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+MIT. See [LICENSE](LICENSE).
