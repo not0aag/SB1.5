@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Samskrita Bharati Language Academy">
+  <rect width="64" height="64" rx="16" fill="#6b3f1d"/>
+  <circle cx="32" cy="34" r="16" fill="#e8b84a"/>
+  <path d="M32 14c4 8 4 14 0 20-4-6-4-12 0-20z" fill="#f6efe4"/>
+  <path d="M22 40c6 6 14 6 20 0" fill="none" stroke="#6b3f1d" stroke-width="3" stroke-linecap="round"/>
+</svg>
